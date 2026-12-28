@@ -1,0 +1,6 @@
+design,workload,run_id,source,cycles,instructions_retired,branch_instructions,load_instructions,store_instructions,stall_cycles,flush_cycles,redirect_events,flushed_slots,clock_period_ns
+five_stage,arithmetic,,,,,,,,,,,,
+five_stage,branch,,,,,,,,,,,,
+five_stage,memory,,,,,,,,,,,,
+five_stage,mixed,,,,,,,,,,,,
+five_stage,dependency,,,,,,,,,,,,
