@@ -1,0 +1,21 @@
+# Local isolated folders (never push to public 5-stage repo)
+experimental_6stage_local/
+legacy_sv_local/
+
+# BSC and simulation build outputs
+build/
+*.bo
+*.ba
+*.v
+*.vcd
+*.fst
+*.cxx
+*.o
+*.so
+*.out
+*.sim
+*.exe
+*.use
+*.sched
+__pycache__/
+*.pyc
