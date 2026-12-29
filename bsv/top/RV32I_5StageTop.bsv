@@ -9,10 +9,19 @@ import DataMemory::*;
 // Memory-backed integration top for the RV32I 5-stage core.
 // Wires zero-wait Harvard IMEM (4 KiB @ 0x0000_0000) and DMEM (4 KiB @ 0x0001_0000)
 // and exposes the stop-and-report CoreStatus observation interface.
+//
+// RV32I_5StageTopDebug_Ifc adds a read-only DMEM inspection method used by the
+// Bluesim testbench; the synthesized mkRV32I_5StageTop wrapper exposes only status().
 
 interface RV32I_5StageTop_Ifc;
     (* always_ready *)
     method CoreStatus status();
+endinterface
+
+interface RV32I_5StageTopDebug_Ifc;
+    (* always_ready *)
+    method CoreStatus status();
+    method Bit#(32)   readDmemWord(Bit#(32) byteAddress);
 endinterface
 
 module mkRV32I_5StageTopParam #(
@@ -23,7 +32,7 @@ module mkRV32I_5StageTopParam #(
     Integer  dmemWords,
     String   imemInitFile,
     String   dmemInitFile
-) (RV32I_5StageTop_Ifc);
+) (RV32I_5StageTopDebug_Ifc);
 
     RV32I_5StageCore_Ifc  core <- mkRV32I_5StageCoreParam(resetPC);
     InstructionMemory_Ifc imem <- mkInstructionMemory(imemWords, imemBase, imemInitFile);
@@ -45,11 +54,15 @@ module mkRV32I_5StageTopParam #(
     method CoreStatus status();
         return core.status();
     endmethod
+
+    method Bit#(32) readDmemWord(Bit#(32) byteAddress);
+        return dmem.readWordDebug(byteAddress);
+    endmethod
 endmodule
 
 (* synthesize *)
 module mkRV32I_5StageTop (RV32I_5StageTop_Ifc);
-    RV32I_5StageTop_Ifc top <- mkRV32I_5StageTopParam(
+    RV32I_5StageTopDebug_Ifc top <- mkRV32I_5StageTopParam(
         defaultResetPC,
         defaultIMemBase,
         defaultDMemBase,
@@ -58,7 +71,10 @@ module mkRV32I_5StageTop (RV32I_5StageTop_Ifc);
         defaultIMemInitFile,
         defaultDMemInitFile
     );
-    return top;
+
+    method CoreStatus status();
+        return top.status();
+    endmethod
 endmodule
 
 endpackage
