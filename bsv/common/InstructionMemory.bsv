@@ -24,8 +24,9 @@ module mkInstructionMemory #(
     method Bit#(32) read(Bool request, Bit#(32) address);
         Bit#(32) wordIndex = (address - baseAddress) >> 2;
         Bool inRange = (address >= baseAddress) && (wordIndex < fromInteger(words));
+        Bit#(32) safeIndex = inRange ? wordIndex : 32'd0;
         if (request && inRange)
-            return mem.sub(wordIndex);
+            return mem.sub(safeIndex);
         else
             return 32'h0000_0000;
     endmethod

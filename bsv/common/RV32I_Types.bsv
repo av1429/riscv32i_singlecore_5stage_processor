@@ -3,8 +3,6 @@ package RV32I_Types;
 // Shared RV32I constants, enumerations, pipeline packet structs,
 // status/performance structs, and alignment helper.
 
-Bit#(32) rv32iNOP = 32'h0000_0013;
-
 // Opcodes
 Bit#(7) opcodeOp      = 7'b0110011;
 Bit#(7) opcodeOpImm   = 7'b0010011;
