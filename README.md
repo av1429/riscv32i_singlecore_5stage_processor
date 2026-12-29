@@ -47,7 +47,7 @@ bsv/
                           BranchControl, RV32I_5StageCore
   top/                    RV32I_5StageTop (memory-backed integration top)
 config/bsc_flags.mk       Shared BSC search paths, build dirs, and compiler flags
-Makefile                  Targets: check-bsv, verilog, sim-build, clean
+Makefile                  Targets: check-bsv, verilog, sim-build, workloads, sim-run, clean
 constraints/              User-valued SDC template (CLK / RST_N); no fabricated target
 workloads/                Arithmetic, branch, memory, mixed, and dependency .S sources
                           plus linker.ld and image-preparation notes
@@ -61,9 +61,11 @@ docs/                     BSV architecture, hazard, branch, memory, and methodol
 Requires the Bluespec Compiler (`bsc`) on `PATH`:
 
 ```bash
-make check-bsv   # Runs both bsc -verilog and bsc -sim for mkRV32I_5StageTop
+make check-bsv   # Runs bsc -verilog for mkRV32I_5StageTop and links the Bluesim testbench
 make verilog     # Generates Verilog under build/verilog/
-make sim-build   # Builds Bluesim elaborated modules under build/sim/ and build/bdir/
+make sim-build   # Compiles/elaborates into build/bdir/ and links build/sim/rv32i_tb
+make workloads   # Assembles workloads & edge tests into build/workloads/*/imem.hex, dmem.hex
+make sim-run     # Builds workloads + TB, runs Bluesim verification, runs performance_analysis.py
 make clean       # Removes build/ and generated artifacts
 ```
 
